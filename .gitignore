@@ -1,0 +1,37 @@
+# Akun admin & data login (berisi hash password) — jangan pernah di-commit
+cms-users.json
+cms-users.legacy.json
+cms-users*.json
+*.tmp
+
+# Variabel lingkungan / rahasia
+.env
+.env.*
+*.pem
+*.key
+
+# Foto yang diunggah lewat halaman admin (data runtime, bukan bagian template)
+assets/uploads/
+
+# Sistem & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+
+# Aplikasi mobile (Expo)
+mobile/node_modules/
+mobile/.expo/
+mobile/.model-test-build/
+mobile/dist/
+mobile/web-build/
+mobile/.env.local
+mobile/android/
+mobile/ios/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision

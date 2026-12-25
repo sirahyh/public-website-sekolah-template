@@ -1,0 +1,544 @@
+{
+  "settings": {
+    "schoolName": "Sekolah Cakrawala Nusantara",
+    "tagline": "Belajar hari ini, menginspirasi esok hari.",
+    "address": "Jl. Pendidikan No. 18, Jakarta Selatan, Indonesia",
+    "email": "halo@cakrawala.example",
+    "phone": "021-0000-2026",
+    "hours": "Senin–Jumat, 07.00–16.00 WIB"
+  },
+  "home": {
+    "heroTitle": "Tempat rasa ingin tahu bertumbuh.",
+    "heroDescription": "Kami percaya setiap anak memiliki cara unik untuk bersinar. Di sini, belajar menjadi perjalanan yang penuh makna, kebersamaan, dan keberanian mencoba.",
+    "heroImage": "assets/images/hero-campus.jpg",
+    "welcomeTitle": "Selamat datang di rumah belajar kami.",
+    "welcomeQuote": "Sekolah yang baik memberi anak keberanian untuk bertanya, mencoba, dan menemukan jalannya sendiri.",
+    "welcomeBody": "Di Cakrawala Nusantara, kami ingin setiap siswa merasa dikenal dan didukung. Bersama keluarga, kami membangun kebiasaan belajar yang bermakna, karakter yang kuat, dan kepedulian terhadap sesama.",
+    "welcomeName": "Ratri Wulandari, M.Pd.",
+    "welcomeRole": "Kepala Sekolah · profil fiktif",
+    "welcomeImage": "assets/images/guru-ratri.jpg"
+  },
+  "profile": {
+    "storyTitle": "Berakar di Indonesia, terbuka untuk dunia.",
+    "story": "Sekolah Cakrawala Nusantara berdiri sebagai ruang belajar untuk anak-anak yang ingin memahami dunia dan memberi arti bagi lingkungan sekitarnya. Kami memadukan kurikulum nasional dengan pengalaman belajar berbasis proyek, kolaborasi, dan refleksi.",
+    "vision": "Menjadi komunitas pendidikan yang melahirkan pribadi berkarakter, kreatif, dan peduli pada masa depan Indonesia.",
+    "mission": "Menghadirkan pembelajaran yang menantang, mendampingi potensi tiap siswa, dan membangun budaya kolaborasi.",
+    "values": "Integritas, empati, rasa ingin tahu, keberanian, dan tanggung jawab menjadi bagian dari keseharian kami."
+  },
+  "people": [
+    {
+      "name": "Ratri Wulandari, M.Pd.",
+      "role": "Kepala Sekolah",
+      "subject": "Kepemimpinan & pengembangan sekolah",
+      "image": "assets/images/guru-ratri.jpg",
+      "status": "published"
+    },
+    {
+      "name": "Andi Pratama, S.Pd.",
+      "role": "Wakil Kepala Sekolah",
+      "subject": "Kurikulum & Matematika",
+      "image": "assets/images/guru-andi.jpg",
+      "status": "published"
+    },
+    {
+      "name": "Maya Kusuma, S.Pd.",
+      "role": "Koordinator Kesiswaan",
+      "subject": "Bahasa Indonesia & pendampingan siswa",
+      "image": "assets/images/guru-maya.jpg",
+      "status": "published"
+    },
+    {
+      "name": "Bima Saputra, M.Pd.",
+      "role": "Koordinator Pembelajaran",
+      "subject": "Sains & teknologi",
+      "image": "assets/images/guru-bima.jpg",
+      "status": "published"
+    }
+  ],
+  "subjects": [
+    {
+      "code": "MAT",
+      "name": "Matematika",
+      "teacher": "Andi Pratama, S.Pd.",
+      "status": "published"
+    },
+    {
+      "code": "BIN",
+      "name": "Bahasa Indonesia",
+      "teacher": "Maya Kusuma, S.Pd.",
+      "status": "published"
+    },
+    {
+      "code": "IPA",
+      "name": "Ilmu Pengetahuan Alam",
+      "teacher": "Bima Saputra, M.Pd.",
+      "status": "published"
+    },
+    {
+      "code": "IPS",
+      "name": "Ilmu Pengetahuan Sosial",
+      "teacher": "Diah Anggraini, S.Pd.",
+      "status": "published"
+    },
+    {
+      "code": "OR",
+      "name": "Olahraga",
+      "teacher": "Rizky Mahendra, S.Pd.",
+      "status": "published"
+    },
+    {
+      "code": "AGM",
+      "name": "Pendidikan Agama",
+      "teacher": "Nur Aisyah, S.Pd.I.",
+      "status": "published"
+    },
+    {
+      "code": "SEN",
+      "name": "Seni Budaya",
+      "teacher": "Sekar Larasati, S.Pd.",
+      "status": "published"
+    },
+    {
+      "code": "ENG",
+      "name": "Bahasa Inggris",
+      "teacher": "Daniel Hartono, S.Pd.",
+      "status": "published"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Juara 1 Lomba Robotik Pelajar",
+      "description": "Tim siswa SMA merancang prototipe robot pemilah sampah untuk kompetisi tingkat kota.",
+      "category": "Teknologi",
+      "year": "2026",
+      "image": "assets/images/capaian-robotik.jpg",
+      "status": "published"
+    },
+    {
+      "title": "Finalis Olimpiade Matematika",
+      "description": "Perwakilan SMP mengikuti babak final kompetisi matematika antarsekolah.",
+      "category": "Akademik",
+      "year": "2026",
+      "image": "assets/images/capaian-matematika.jpg",
+      "status": "published"
+    },
+    {
+      "title": "Penghargaan Karya Tulis Remaja",
+      "description": "Artikel siswa tentang pengelolaan air hujan mendapat apresiasi pada festival literasi.",
+      "category": "Literasi",
+      "year": "2026",
+      "image": "assets/images/capaian-riset.jpg",
+      "status": "published"
+    },
+    {
+      "title": "Juara 2 Debat Bahasa Indonesia",
+      "description": "Tim debat sekolah mengasah riset, argumentasi, dan kerja sama dalam turnamen pelajar.",
+      "category": "Bahasa",
+      "year": "2025",
+      "image": "assets/images/capaian-debat.jpg",
+      "status": "published"
+    }
+  ],
+  "activities": {
+    "osisTitle": "Organisasi Siswa Intra Sekolah",
+    "osisDescription": "OSIS menjadi ruang latihan kepemimpinan melalui perencanaan Pekan Karya, festival budaya, penggalangan buku, dan program peduli lingkungan.",
+    "extrasTitle": "32 kegiatan ekstrakurikuler",
+    "extrasDescription": "Contoh pilihan: robotik, klub sains, jurnalistik, teater, paduan suara, tari tradisional, basket, futsal, bulu tangkis, dan fotografi."
+  },
+  "students": {
+    "girls": 624,
+    "boys": 576,
+    "classGroups": 24,
+    "clubs": 32,
+    "extracurricular": 936,
+    "osis": 48,
+    "grades": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120
+    ]
+  },
+  "calendar": {
+    "startMonth": "2026-07",
+    "endMonth": "2027-07",
+    "events": [
+      [
+        "2026-07-13",
+        "2026-07-17",
+        "Masa pengenalan sekolah",
+        "event",
+        "published"
+      ],
+      [
+        "2026-07-20",
+        "2026-07-20",
+        "Awal tahun ajaran",
+        "academic",
+        "published"
+      ],
+      [
+        "2026-08-17",
+        "2026-08-17",
+        "Peringatan Kemerdekaan",
+        "holiday",
+        "published"
+      ],
+      [
+        "2026-08-24",
+        "2026-08-28",
+        "Pekan proyek kebangsaan",
+        "event",
+        "published"
+      ],
+      [
+        "2026-09-14",
+        "2026-09-18",
+        "Asesmen tengah semester",
+        "exam",
+        "published"
+      ],
+      [
+        "2026-10-12",
+        "2026-10-16",
+        "Festival Bahasa & Literasi",
+        "event",
+        "published"
+      ],
+      [
+        "2026-11-09",
+        "2026-11-13",
+        "Pameran karya siswa",
+        "event",
+        "published"
+      ],
+      [
+        "2026-11-23",
+        "2026-11-27",
+        "Festival olahraga",
+        "event",
+        "published"
+      ],
+      [
+        "2026-12-07",
+        "2026-12-11",
+        "Asesmen akhir semester",
+        "exam",
+        "published"
+      ],
+      [
+        "2026-12-18",
+        "2026-12-18",
+        "Pembagian rapor",
+        "academic",
+        "published"
+      ],
+      [
+        "2026-12-21",
+        "2027-01-08",
+        "Libur semester",
+        "holiday",
+        "published"
+      ],
+      [
+        "2027-01-09",
+        "2027-01-09",
+        "Awal semester genap",
+        "academic",
+        "published"
+      ],
+      [
+        "2027-01-23",
+        "2027-01-23",
+        "Open house keluarga",
+        "event",
+        "published"
+      ],
+      [
+        "2027-02-06",
+        "2027-02-12",
+        "Pekan Karya Siswa",
+        "event",
+        "published"
+      ],
+      [
+        "2027-02-20",
+        "2027-02-20",
+        "Festival Bahasa & Budaya",
+        "event",
+        "published"
+      ],
+      [
+        "2027-03-08",
+        "2027-03-12",
+        "Asesmen tengah semester",
+        "exam",
+        "published"
+      ],
+      [
+        "2027-04-12",
+        "2027-04-16",
+        "Pekan lingkungan sekolah",
+        "event",
+        "published"
+      ],
+      [
+        "2027-05-10",
+        "2027-05-14",
+        "Festival Seni & Budaya",
+        "event",
+        "published"
+      ],
+      [
+        "2027-05-24",
+        "2027-05-28",
+        "Proyek sosial siswa",
+        "event",
+        "published"
+      ],
+      [
+        "2027-06-07",
+        "2027-06-11",
+        "Asesmen akhir tahun",
+        "exam",
+        "published"
+      ],
+      [
+        "2027-06-18",
+        "2027-06-18",
+        "Pembagian rapor",
+        "academic",
+        "published"
+      ],
+      [
+        "2027-06-21",
+        "2027-07-09",
+        "Libur akhir tahun",
+        "holiday",
+        "published"
+      ],
+      [
+        "2027-07-12",
+        "2027-07-12",
+        "Persiapan tahun ajaran baru",
+        "academic",
+        "published"
+      ]
+    ]
+  },
+  "announcements": [
+    {
+      "date": "2026-12-15",
+      "title": "Pendaftaran 2027/2028",
+      "description": "Penerimaan siswa baru dibuka untuk jenjang SD, SMP, dan SMA. Keluarga dapat mempelajari alur pendaftaran dan menghubungi tim admisi.",
+      "link": "pendaftaran.html",
+      "status": "published"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Persiapan semester genap",
+      "description": "Siswa menyiapkan perlengkapan belajar, memperbarui jadwal kelas, dan mengikuti pengarahan wali kelas saat hari pertama.",
+      "link": "akademik.html",
+      "status": "published"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Jadwal klub siswa",
+      "description": "Klub olahraga, sains, seni, dan bahasa kembali dibuka. Siswa dapat memilih kegiatan sesuai minat dan jadwalnya.",
+      "link": "siswa.html",
+      "status": "published"
+    }
+  ],
+  "facilities": [
+    {
+      "title": "Ruang kelas",
+      "description": "Ruang fleksibel dengan pencahayaan alami untuk diskusi, presentasi, dan kerja kelompok.",
+      "image": "assets/images/fasilitas-kelas.jpg",
+      "status": "published"
+    },
+    {
+      "title": "Perpustakaan",
+      "description": "Koleksi buku, sudut baca, dan ruang diskusi yang mendukung kebiasaan literasi.",
+      "image": "assets/images/perpustakaan.jpg",
+      "status": "published"
+    },
+    {
+      "title": "Laboratorium",
+      "description": "Peralatan praktik sains dan teknologi untuk menguji ide melalui eksperimen.",
+      "image": "assets/images/lab-robotik.jpg",
+      "status": "published"
+    },
+    {
+      "title": "Kantin sekolah",
+      "description": "Area makan dan bersosialisasi yang bersih, terang, dan mudah diakses siswa.",
+      "image": "assets/images/fasilitas-kantin.jpg",
+      "status": "published"
+    },
+    {
+      "title": "Lapangan sepak bola & voli",
+      "description": "Area olahraga luar ruang untuk latihan, pertandingan, dan aktivitas kebugaran.",
+      "image": "assets/images/fasilitas-lapangan.jpg",
+      "status": "published"
+    },
+    {
+      "title": "Ruang seni & peraga",
+      "description": "Ruang kreatif dengan alat seni, musik, dan media peraga untuk berkarya.",
+      "image": "assets/images/fasilitas-seni.jpg",
+      "status": "published"
+    }
+  ],
+  "news": [
+    {
+      "id": "robotik",
+      "title": "Tim robotik siswa memamerkan karya di Pekan Inovasi",
+      "description": "Rangkaian proyek semester ini mempertemukan ide, eksperimen, dan kerja sama lintas kelas.",
+      "category": "Akademik",
+      "date": "2026-12-12",
+      "image": "assets/images/lab-robotik.jpg",
+      "status": "published"
+    },
+    {
+      "id": "olahraga",
+      "title": "Semangat sportivitas dalam Festival Olahraga Sekolah",
+      "description": "Lebih dari pertandingan, pekan olahraga menjadi momen saling mendukung dan belajar bersama.",
+      "category": "Kegiatan",
+      "date": "2026-11-28",
+      "image": "assets/images/basket-siswa.jpg",
+      "status": "published"
+    },
+    {
+      "id": "literasi",
+      "title": "Bulan Literasi menghidupkan cerita di setiap kelas",
+      "description": "Siswa berbagi buku favorit, membuat zine, dan mengundang keluarga untuk membaca bersama.",
+      "category": "Komunitas",
+      "date": "2026-11-15",
+      "image": "assets/images/perpustakaan.jpg",
+      "status": "published"
+    }
+  ],
+  "journal": [
+    {
+      "id": "artikel-guru",
+      "author": "Guru",
+      "date": "2026-12-08",
+      "title": "Mengapa pertanyaan yang baik bisa mengubah cara belajar?",
+      "summary": "Di kelas, rasa ingin tahu sering dimulai dari satu pertanyaan sederhana. Dari sana, siswa belajar mengamati, berdiskusi, dan menyusun gagasan.",
+      "body": "Pertanyaan membuka jalan bagi siswa untuk melihat hubungan antara pelajaran dan dunia di sekitarnya. Saat membuat proyek robotik, misalnya, mereka tidak hanya mencari jawaban yang benar. Mereka mengamati masalah, mencoba beberapa solusi, lalu menjelaskan alasan di balik pilihannya.\n\nGuru memberi ruang untuk berdiskusi dan merevisi gagasan. Dari proses itu, siswa belajar bahwa rasa ingin tahu adalah keterampilan yang terus bisa dilatih.",
+      "status": "published"
+    },
+    {
+      "id": "artikel-siswa",
+      "author": "Siswa",
+      "date": "2026-12-02",
+      "title": "Catatan kecil dari proyek kebun sekolah",
+      "summary": "Merawat tanaman bersama ternyata mengajarkan lebih dari sains: kesabaran, pembagian tugas, dan perhatian pada lingkungan.",
+      "body": "Awalnya kami mengira menanam sayur hanya perlu air dan matahari. Ternyata ada banyak hal yang perlu diamati: kondisi tanah, jadwal perawatan, dan cara membagi tugas ketika beberapa anggota tim tidak hadir.\n\nProyek sederhana ini membuat kami lebih sabar dan menghargai pekerjaan bersama. Saat bibit pertama tumbuh, rasanya seperti melihat hasil dari setiap percobaan kecil kami.",
+      "status": "published"
+    }
+  ],
+  "gallery": [
+    {
+      "title": "Festival Budaya Nusantara",
+      "category": "Komunitas",
+      "image": "assets/images/festival-budaya.jpg",
+      "shape": "featured",
+      "status": "published"
+    },
+    {
+      "title": "Ruang untuk Membaca",
+      "category": "Fasilitas",
+      "image": "assets/images/perpustakaan.jpg",
+      "shape": "tall",
+      "status": "published"
+    },
+    {
+      "title": "Proyek Robotik",
+      "category": "Akademik",
+      "image": "assets/images/lab-robotik.jpg",
+      "shape": "normal",
+      "status": "published"
+    },
+    {
+      "title": "Semangat Sportivitas",
+      "category": "Kehidupan Siswa",
+      "image": "assets/images/basket-siswa.jpg",
+      "shape": "wide",
+      "status": "published"
+    },
+    {
+      "title": "Hari di Kampus",
+      "category": "Lingkungan",
+      "image": "assets/images/hero-campus.jpg",
+      "shape": "normal",
+      "status": "published"
+    },
+    {
+      "title": "Dialog Bersama Siswa",
+      "category": "Komunitas",
+      "image": "assets/images/kepala-sekolah.jpg",
+      "shape": "normal",
+      "status": "published"
+    },
+    {
+      "title": "Ruang Kreativitas",
+      "category": "Fasilitas",
+      "image": "assets/images/fasilitas-seni.jpg",
+      "shape": "wide",
+      "status": "published"
+    },
+    {
+      "title": "Belajar Bersama",
+      "category": "Akademik",
+      "image": "assets/images/fasilitas-kelas.jpg",
+      "shape": "normal",
+      "status": "published"
+    },
+    {
+      "title": "Waktu Istirahat",
+      "category": "Kampus",
+      "image": "assets/images/fasilitas-kantin.jpg",
+      "shape": "normal",
+      "status": "published"
+    },
+    {
+      "title": "Karya yang Berprestasi",
+      "category": "Capaian",
+      "image": "assets/images/capaian-robotik.jpg",
+      "shape": "normal",
+      "status": "published"
+    }
+  ],
+  "admission": {
+    "year": "2027/2028",
+    "steps": [
+      {
+        "title": "Hubungi kami",
+        "description": "Kirim pertanyaan melalui halaman kontak dan sampaikan jenjang yang diminati.",
+        "status": "published"
+      },
+      {
+        "title": "Kenali sekolah",
+        "description": "Ikuti sesi informasi dan tur kampus untuk melihat lingkungan belajar kami.",
+        "status": "published"
+      },
+      {
+        "title": "Lengkapi berkas",
+        "description": "Siapkan dokumen dasar siswa dan formulir pendaftaran sesuai arahan tim admisi.",
+        "status": "published"
+      },
+      {
+        "title": "Temu kenal",
+        "description": "Calon siswa dan keluarga mengikuti sesi perkenalan sebelum konfirmasi hasil.",
+        "status": "published"
+      }
+    ]
+  }
+}

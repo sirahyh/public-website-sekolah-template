@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Admin Sekolah",
+    "slug": "admin-sekolah",
+    "scheme": "adminsekolah",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.belopah.adminsekolah.preview"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Izinkan Admin Sekolah memilih foto untuk konten sekolah."
+        }
+      ]
+    ]
+  }
+}
