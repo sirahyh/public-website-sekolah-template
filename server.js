@@ -8,7 +8,7 @@ const auth = require('./auth');
 const root = __dirname;
 const contentFile = path.join(root, 'cms-content.json');
 const allowedPages = new Set(['index.html','profil.html','akademik.html','siswa.html','informasi.html','fasilitas.html','berita.html','galeri.html','pendaftaran.html','kontak.html','admin.html','login.html','register.html']);
-const allowedFiles = new Set(['styles.css','interactions.js','admin.css','admin.js','login.css','login.js','register.js','assets/favicon.svg']);
+const allowedFiles = new Set(['styles.css','interactions.js','demo-store.js','cms-render.js','demo-public.js','admin.css','admin.js','login.css','login.js','register.js','assets/favicon.svg']);
 const mimes = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
 
 function send(res, status, data, type='application/json; charset=utf-8', headers={}) {
@@ -82,7 +82,9 @@ function rebuild() {
 }
 async function handler(req,res) {
   try {
-    const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    const url=new URL(req.url,'http://localhost');
+    const pathname=decodeURIComponent(url.pathname);
+    if(pathname==='/demo-content.json' && req.method==='GET') return send(res,200,fs.readFileSync(path.join(root,'demo-content.json'),'utf8'),'application/json; charset=utf-8');
     if(pathname==='/api/register' && req.method==='POST') {
       if(req.headers?.origin&&new URL(req.headers.origin).host!==req.headers.host)return send(res,403,{error:'Asal permintaan tidak diizinkan.'});
       const key=`register:${req.socket?.remoteAddress||'local'}`;
@@ -170,9 +172,11 @@ async function handler(req,res) {
     const file=pathname==='/'?'index.html':pathname==='/admin'?'admin.html':pathname==='/login'?'login.html':pathname==='/register'?'register.html':pathname.slice(1);
     if(!allowedPages.has(file)&&!allowedFiles.has(file)&&!/^assets\/(images|uploads)\/[\w.-]+\.(jpg|jpeg|png|webp)$/.test(file)) return send(res,404,{error:'Halaman tidak ditemukan.'});
     const session=['admin.html','login.html','register.html'].includes(file)?auth.readSession(req):null;
-    if(file==='admin.html'&&!session)return redirect(res,auth.hasUsers()?'/login.html':'/register.html');
-    if(file==='login.html'&&!auth.hasUsers())return redirect(res,'/register.html');
-    if(['login.html','register.html'].includes(file)&&session)return redirect(res,'/admin.html');
+    const browserDemo=url.searchParams.has('demo');
+    const serverSuffix=url.searchParams.has('server')?'?server=1':'';
+    if(file==='admin.html'&&!session&&!browserDemo)return redirect(res,(auth.hasUsers()?'/login.html':'/register.html')+serverSuffix);
+    if(file==='login.html'&&!auth.hasUsers()&&!browserDemo)return redirect(res,'/register.html'+serverSuffix);
+    if(['login.html','register.html'].includes(file)&&session&&!browserDemo)return redirect(res,'/admin.html'+serverSuffix);
     const full=path.join(root,file);
     if(!fs.existsSync(full)) return send(res,404,{error:'File tidak ditemukan.'});
     res.writeHead(200,{'Content-Type':mimes[path.extname(full)]||'application/octet-stream','Cache-Control':file.endsWith('.html')||['admin.js','admin.css','login.js','login.css','register.js'].includes(file)?'no-store':'public, max-age=3600','X-Content-Type-Options':'nosniff'});

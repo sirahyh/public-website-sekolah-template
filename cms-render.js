@@ -1,5 +1,5 @@
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const image = value => /^(assets\/images\/|assets\/uploads\/)[\w./-]+$/.test(value || '') ? esc(value) : 'assets/images/hero-campus.jpg';
+const image = value => /^(assets\/images\/|assets\/uploads\/)[\w./-]+$/.test(value || '') || /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value || '') ? esc(value) : 'assets/images/hero-campus.jpg';
 const number = value => new Intl.NumberFormat('id-ID').format(Number(value) || 0);
 const date = value => { const [y,m,d] = (value || '').split('-').map(Number); return y && m && d ? `${d} ${['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][m-1]} ${y}` : esc(value); };
 const safeLink = value => /^(index|profil|akademik|siswa|informasi|fasilitas|berita|galeri|pendaftaran|kontak)\.html(#[\w-]+)?$/.test(value || '') ? esc(value) : 'informasi.html';
@@ -41,6 +41,38 @@ function attrOnClass(html, className, attribute, value) {
   return html;
 }
 
+function annualCalendar(calendar) {
+  const names=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const [startYear,startMonth]=calendar.startMonth.split('-').map(Number);
+  const [endYear,endMonth]=calendar.endMonth.split('-').map(Number);
+  const length=Math.max(1,Math.min(24,(endYear-startYear)*12+endMonth-startMonth+1));
+  const months=Array.from({length},(_,index)=>{const day=new Date(Date.UTC(startYear,startMonth-1+index,1));return [day.getUTCFullYear(),day.getUTCMonth()];});
+  const key=(year,month)=>`${year}-${String(month+1).padStart(2,'0')}`;
+  const today=new Date().toISOString().slice(0,7);
+  const selected=months.some(([year,month])=>key(year,month)===today)?today:key(...months[0]);
+  const label=iso=>{const [year,month,day]=iso.split('-').map(Number);return `${day} ${names[month-1]} ${year}`;};
+  const events=calendar.events.filter(item=>item[4]!=='archived');
+  const inMonth=(item,year,month)=>item[0]<=`${key(year,month)}-31`&&item[1]>=`${key(year,month)}-01`;
+  const typeOf=value=>['academic','exam','event','holiday'].includes(value)?value:'event';
+  const cards=months.map(([year,month])=>{
+    const monthKey=key(year,month),count=new Date(Date.UTC(year,month+1,0)).getUTCDate();
+    const offset=(new Date(Date.UTC(year,month,1)).getUTCDay()+6)%7;
+    const days=Array.from({length:offset},()=>'<span class="calendar-empty"></span>');
+    for(let day=1;day<=count;day++){
+      const iso=`${monthKey}-${String(day).padStart(2,'0')}`;
+      const matches=events.filter(([from,to])=>from<=iso&&to>=iso);
+      const dots=[...new Set(matches.map(item=>typeOf(item[3])))].map(type=>`<i class="dot ${type}"></i>`).join('');
+      days.push(`<button type="button" class="calendar-day ${matches.length?'has-event':''}" data-calendar-month="${monthKey}" aria-label="${label(iso)}${matches.length?`: ${esc(matches.map(item=>item[2]).join(', '))}`:''}"><span>${day}</span><span class="day-dots">${dots}</span></button>`);
+    }
+    return `<article class="calendar-month ${monthKey===selected?'selected':''}" data-month-card="${monthKey}"><div class="calendar-month-head"><button type="button" data-calendar-month="${monthKey}">${names[month]} ${year}</button><span>${events.filter(item=>inMonth(item,year,month)).length} agenda</span></div><div class="calendar-weekdays"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="calendar-days">${days.join('')}</div></article>`;
+  }).join('');
+  const panels=months.map(([year,month])=>{
+    const monthKey=key(year,month),items=events.filter(item=>inMonth(item,year,month));
+    return `<div class="calendar-event-list" data-calendar-panel="${monthKey}" ${monthKey===selected?'':'hidden'}>${items.length?items.map(([from,to,title,type])=>`<article class="calendar-event"><span class="event-date ${typeOf(type)}">${esc(from.slice(8))}</span><div><small>${label(from)}${from===to?'':` – ${label(to)}`}</small><h4>${esc(title)}</h4></div></article>`).join(''):'<p class="muted">Belum ada agenda pada bulan ini.</p>'}</div>`;
+  }).join('');
+  return `<section class="calendar-feature" id="kalender-tahunan"><div class="container"><div class="calendar-intro"><span class="eyebrow">Kalender pendidikan · ${startYear}/${endYear}</span><h2>Kalender satu tahun ajaran.</h2><p>Hari penting, kegiatan sekolah, masa asesmen, dan libur dalam satu tampilan. Semua agenda di bawah adalah data dummy.</p></div><div class="calendar-layout"><div class="calendar-months">${cards}</div><aside class="calendar-aside"><div class="calendar-aside-head"><span>Agenda bulan terpilih</span><div><button type="button" id="calendar-prev" aria-label="Bulan sebelumnya">‹</button><strong id="calendar-current">${names[Number(selected.slice(5))-1]} ${selected.slice(0,4)}</strong><button type="button" id="calendar-next" aria-label="Bulan berikutnya">›</button></div></div>${panels}<div class="calendar-legend"><h4>Legenda</h4><span><i class="dot academic"></i> Akademik</span><span><i class="dot exam"></i> Asesmen</span><span><i class="dot event"></i> Kegiatan</span><span><i class="dot holiday"></i> Libur</span></div><div class="calendar-meta"><h4>Informasi kalender</h4><p><span>Periode</span><b>${names[startMonth-1]} ${startYear} – ${names[endMonth-1]} ${endYear}</b></p><p><span>Total agenda</span><b>${events.length} agenda</b></p><p><span>Total bulan</span><b>${length} bulan</b></p><p><span>Status</span><b>Data ilustratif</b></p></div></aside></div></div></section>`;
+}
+
 function renderPublic(html, page, data) {
   const { settings:s, home:h, profile:p, people:allPeople, subjects:allSubjects, achievements:allAchievements, activities:a, students:st, calendar, announcements:allAnnouncements, facilities:allFacilities, news:allNews, journal:allJournal, gallery:allGallery, admission:admissionData } = data;
   const visible = items => items.filter(item => item.status !== 'archived');
@@ -61,8 +93,11 @@ function renderPublic(html, page, data) {
     .replaceAll('halo@cakrawala.example', esc(s.email))
     .replaceAll('021-0000-2026', esc(s.phone))
     .replaceAll('Jl. Pendidikan No. 18<br>Jakarta Selatan, Indonesia', esc(s.address))
+    .replaceAll('Jl. Pendidikan No. 18, Jakarta Selatan, Indonesia', esc(s.address))
     .replaceAll('Senin–Jumat · 07.00–16.00 WIB', esc(s.hours))
     .replaceAll('Senin–Jumat, 07.00–16.00 WIB', esc(s.hours));
+  html = inner(html,'topbar-inner',`<span>${esc(s.tagline)}</span><div class="topbar-right"><span>${esc(s.hours)}</span><strong>TA ${esc(admission.year)} DIBUKA</strong></div>`);
+  html = inner(html,'footer-address',`${esc(s.address)}<br><br>${esc(s.email)}<br>${esc(s.phone)}`);
   html = html.replaceAll('Cakrawala Nusantara', esc(s.schoolName.replace(/^Sekolah\s+/i,'')));
   const brandWords = s.schoolName.replace(/^Sekolah\s+/i,'').trim().split(/\s+/);
   const brandName = `${esc(brandWords.shift() || 'Sekolah')}<br>${esc(brandWords.join(' ') || 'Indonesia')}`;
@@ -98,10 +133,11 @@ function renderPublic(html, page, data) {
     html = inner(html, 'student-kpis', [[total,'Total siswa aktif'],[st.classGroups,'Rombongan belajar'],[st.clubs,'Klub & kegiatan'],[st.extracurricular,'Siswa ikut ekstrakurikuler']].map(([n,label])=>`<div><strong>${number(n)}</strong><span>${label}</span></div>`).join(''));
     html = inner(html, 'student-charts', `<div class="chart-card"><h3>Per jenjang</h3>${['SD','SMP','SMA'].map((label,i)=>`<div class="chart-row"><span>${label}</span><div class="bar-track"><i style="width:${total ? Math.round(gradeSums[i]/total*100) : 0}%"></i></div><b>${number(gradeSums[i])} <small>${total ? Math.round(gradeSums[i]/total*100) : 0}%</small></b></div>`).join('')}</div><div class="chart-card"><h3>Komposisi siswa</h3><div class="gender-bar" role="img" aria-label="Perempuan ${number(girls)} siswa; laki-laki ${number(boys)} siswa"><span style="width:${femalePct}%"></span><span style="width:${malePct}%"></span></div><div class="legend"><div><i class="female"></i><span>Perempuan</span><b>${number(girls)} · ${femalePct}%</b></div><div><i class="male"></i><span>Laki-laki</span><b>${number(boys)} · ${malePct}%</b></div></div>${shownGender!==total?`<p class="data-note">Jumlah menurut jenis kelamin (${number(shownGender)}) berbeda dari total per kelas (${number(total)}).</p>`:''}</div>`);
     html = inner(html, 'grade-grid', st.grades.map((n,i)=>`<div class="grade-card"><span>Kelas ${i+1}</span><strong>${number(n)}</strong><small>siswa</small></div>`).join(''));
-    html = html.replace('Kelas 1–6 masing-masing 80 siswa; kelas 7–12 masing-masing 120 siswa. Jumlah keseluruhan 1.200 siswa.', `Jumlah keseluruhan ${number(total)} siswa berdasarkan data per kelas.`);
+    html = html.replace(/(?:Kelas 1–6 masing-masing 80 siswa; kelas 7–12 masing-masing 120 siswa\. )?Jumlah keseluruhan [\d.]+ siswa(?: berdasarkan data per kelas)?\./, `Jumlah keseluruhan ${number(total)} siswa berdasarkan data per kelas.`);
     html = inner(html, 'three-col', `<article class="info-card"><h3>${total ? Math.round(st.extracurricular/total*100) : 0}% aktif berkegiatan</h3><p>${number(st.extracurricular)} dari ${number(total)} siswa mengikuti setidaknya satu kegiatan ekstrakurikuler pilihan.</p></article><article class="info-card"><h3>${number(st.osis)} anggota OSIS</h3><p>Perwakilan siswa menyusun program kepemimpinan, kreativitas, dan aksi sosial.</p></article><article class="info-card"><h3>3 jenjang, satu komunitas</h3><p>Siswa SD, SMP, dan SMA bertemu dalam festival, proyek sosial, serta kegiatan lintas usia.</p></article>`);
   }
   if (page === 'informasi') {
+    html = element(html,'calendar-feature',annualCalendar(calendar));
     html = inner(html, 'agenda-layout', `<div class="agenda-panel"><div class="panel-heading"><h3>Agenda pilihan</h3></div>${agendaItems}</div><div class="info-card"><h3>Kalender akademik ringkas</h3><ul>${calendarEvents.filter(item=>['academic','exam','holiday'].includes(item[3])).slice(0,5).map(item=>`<li>${esc(item[2])}: ${date(item[0])}</li>`).join('')}</ul><p>Lihat kalender tahunan untuk seluruh tanggal penting.</p></div>`);
     html = inner(html, 'three-col', announcements.map(item=>`<article class="info-card"><span class="tag">${date(item.date)}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><a class="text-link" href="${safeLink(item.link)}">Selengkapnya <span class="arrow" aria-hidden="true">→</span></a></article>`).join(''));
     html = inner(html, 'data-cards', [[total,'Siswa aktif'],['65+','Guru & staf'],[st.classGroups,'Rombongan belajar'],[st.clubs,'Klub & kegiatan'],['3','Jenjang pendidikan']].map(([n,label])=>`<div><strong>${typeof n === 'number' ? number(n) : n}</strong><span>${label}</span></div>`).join(''));
@@ -119,4 +155,5 @@ function renderPublic(html, page, data) {
   return html;
 }
 
-module.exports = { renderPublic };
+if (typeof module !== 'undefined') module.exports = { renderPublic };
+if (typeof window !== 'undefined') window.SchoolRender = { renderPublic };

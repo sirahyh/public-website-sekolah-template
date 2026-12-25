@@ -3,6 +3,8 @@ cms-users.json
 cms-users.legacy.json
 cms-users*.json
 *.tmp
+dist/
+node_modules/
 
 # Variabel lingkungan / rahasia
 .env

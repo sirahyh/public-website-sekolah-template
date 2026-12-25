@@ -44,6 +44,9 @@ const groups = {
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let data, users=[], currentUser=null, csrf='', route, working=null, dirty=false, saving=false, confirmingSave=false, lastHash='', expandedGroup=null;
+let demoDefault=null, demoModeError=null, browserDemo=false;
+try { browserDemo=Boolean(window.SchoolDemo?.enabled()); }
+catch(error) { browserDemo=true; demoModeError=error; }
 let pendingConfirm=null;
 const listingFilters={};
 
@@ -204,7 +207,7 @@ function render() {
   $('#breadcrumb-current').textContent=`${moduleOf(route.key).label}${route.view==='new'?' / Tambah Baru':route.view==='edit'?' / Edit':route.view==='list'?' / Daftar':''}`;
   $('#save-button').hidden=(!canEdit()&&route.key!=='users')||(route.view!=='edit'&&route.view!=='new');
   $('#save-button').disabled=saving;
-  $('#user-identity').textContent=`${currentUser.name} · ${{admin:'Admin',editor:'Editor',viewer:'Pembaca'}[currentUser.role]||roleName(currentUser.role)}`;
+  $('#user-identity').textContent=browserDemo?`${currentUser.name} · Demo`:`${currentUser.name} · ${{admin:'Admin',editor:'Editor',viewer:'Pembaca'}[currentUser.role]||roleName(currentUser.role)}`;
   if(route.view==='edit'||route.view==='new') {
     if(!working) working=loadWorking();
     $('#app').innerHTML=working?formPage():`<div class="notice">Konten tidak ditemukan. <a href="${href(route.key)}">Kembali ke daftar</a>.</div>`;
@@ -213,6 +216,7 @@ function render() {
   if(route.view==='list')filterRows();
 }
 async function persist(candidate,successMessage) {
+  if(browserDemo){await window.SchoolDemo.saveContent(candidate);data=candidate;toast(successMessage||'Konten demo tersimpan di browser ini.');return;}
   const response=await apiFetch('/api/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(candidate)});
   const result=await response.json();
   if(!response.ok) throw new Error(result.error||'Gagal menyimpan konten.');
@@ -285,8 +289,10 @@ async function toggleItemStatus(key,index) {
 async function upload(file,key) {
   if(!canEdit())throw new Error('Anda tidak memiliki izin mengunggah gambar.');
   if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Gunakan gambar JPG, PNG, atau WebP.');
   if(file.size>4_000_000)throw new Error('Gambar maksimal 4 MB.');
   const content=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});
+  if(browserDemo){setWorking(key,content);render();toast('Gambar siap. Simpan formulir untuk menampilkannya.');return;}
   const response=await apiFetch('/api/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:file.name,data:content})});
   const result=await response.json();if(!response.ok)throw new Error(result.error||'Unggah gagal.');
   setWorking(key,result.path);render();toast('Gambar diunggah. Simpan formulir untuk memasangnya.');
@@ -306,6 +312,8 @@ document.addEventListener('submit',event=>{if(event.target.id==='editor-form'){e
 document.addEventListener('click',event=>{
   if(event.target.closest('#mobile-menu'))return $('.sidebar').classList.toggle('open');
   if(event.target.closest('#logout-button'))return logout();
+  if(event.target.closest('#demo-new-account'))return location.assign('/register.html?demo=1');
+  if(event.target.closest('#demo-reset'))return resetDemo();
   const groupToggle=event.target.closest('[data-sidebar-group]');
   if(groupToggle){expandedGroup=expandedGroup===groupToggle.dataset.sidebarGroup?null:groupToggle.dataset.sidebarGroup;$('#module-nav').innerHTML=navMarkup();return;}
   if(event.target.closest('#save-button'))return saveForm();
@@ -330,10 +338,33 @@ window.addEventListener('hashchange',async()=>{
 $('#confirm-dialog').addEventListener('cancel',event=>{event.preventDefault();finishConfirm(false);});
 async function logout() {
   if(dirty){const approved=await confirmAction({title:'Keluar dari CMS?',message:'Perubahan yang belum disimpan akan hilang.',confirmText:'Ya, keluar',danger:true});if(!approved)return;}
+  if(browserDemo){window.SchoolDemo.logout();location.assign('/login.html?demo=1');return;}
   try{await apiFetch('/api/logout',{method:'POST'});}catch(error){/* The session may already have expired. */}
   location.assign('/login.html');
 }
+async function resetDemo() {
+  const approved=await confirmAction({title:'Kembalikan data awal?',message:'Semua perubahan konten pada ruang demo ini akan dihapus.',confirmText:'Ya, reset data',danger:true});
+  if(!approved)return;
+  try {await window.SchoolDemo.resetContent();data=structuredClone(demoDefault);working=null;dirty=false;location.hash='#/dashboard';lastHash=location.hash;render();toast('Data demo kembali ke kondisi awal.');}
+  catch(error){toast(error.message||'Gagal mereset data demo.',true);}
+}
 (async()=>{try{
+  if(browserDemo){
+    if(demoModeError)throw demoModeError;
+    const profile=window.SchoolDemo.currentProfile();
+    if(!profile){location.replace(window.SchoolDemo.profiles().length?'/login.html?demo=1':'/register.html?demo=1');return;}
+    const response=await fetch('/demo-content.json',{cache:'no-store'});
+    if(!response.ok)throw Error('Data awal demo tidak tersedia.');
+    demoDefault=await response.json();
+    data=await window.SchoolDemo.loadContent(demoDefault);
+    currentUser={id:profile.id,name:profile.name,role:'editor'};
+    $('.sidebar-bottom').querySelector('span:last-child').innerHTML='Mode demo browser<br><small>Perubahan hanya tersimpan di browser ini</small>';
+    const actions=$('.top-actions');
+    const create=document.createElement('button');create.id='demo-new-account';create.type='button';create.className='btn btn-light';create.textContent='Demo baru';
+    const reset=document.createElement('button');reset.id='demo-reset';reset.type='button';reset.className='btn btn-light';reset.textContent='Reset data';
+    actions.insertBefore(create,$('#logout-button'));actions.insertBefore(reset,$('#logout-button'));
+    if(!location.hash)location.hash='#/dashboard';lastHash=location.hash;render();return;
+  }
   const sessionResponse=await fetch('/api/session');
   if(!sessionResponse.ok){location.replace('/login.html');return;}
   const session=await sessionResponse.json();currentUser=session.user;csrf=session.csrf;

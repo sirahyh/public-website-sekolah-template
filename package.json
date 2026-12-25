@@ -1,0 +1,11 @@
+{
+  "name": "website-sekolah",
+  "private": true,
+  "scripts": {
+    "build:demo": "node build-demo.js",
+    "test:demo": "node --test demo.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -16,6 +16,20 @@ Peran akun: **Administrator** dapat mengelola konten dan pengguna; **Editor** da
 
 Server tetap ditujukan untuk **demo lokal** dan hanya mendengarkan `127.0.0.1`. Untuk memasangnya secara publik, gunakan HTTPS, penyimpanan sesi yang sesuai untuk server produksi, serta tinjau konfigurasi keamanan dan operasionalnya.
 
+## Demo admin di browser
+
+Jalankan `node server.js`, lalu buka `http://127.0.0.1:3000/admin.html?demo=1`. Pada kunjungan pertama, halaman **Buat ruang demo** terbuka. Isi nama dan nama pengguna sebagai penanda lokal; mode ini tidak memakai kata sandi atau akun server. Setelah masuk, edit konten dari admin dan buka halaman publik di browser yang sama untuk melihat pratinjau. Tombol **Demo baru** membuat ruang terpisah, **Reset data** mengembalikan konten awal, dan **Keluar** memungkinkan memilih ruang demo sebelumnya.
+
+Setiap ruang demo memakai salinan `demo-content.json` dan menyimpan perubahan, termasuk foto, di penyimpanan browser selama 24 jam. Browser atau perangkat lain tetap melihat data awalnya sendiri. Data demo tidak dikirim ke API CMS. Hapus data situs di browser jika ingin menghapus semua ruang demo lebih cepat. Mode CMS server lama tetap tersedia melalui `http://127.0.0.1:3000/login.html?server=1` atau `register.html?server=1` jika belum ada akun.
+
+Mode browser yang sama tersedia pada hasil build statis. Data awal demo publik berasal dari `demo-content.json` yang dilacak Git. Mengubah `cms-content.json` melalui CMS server lokal tidak mengubah data awal demo yang dipublish.
+
+## Publish melalui GitHub dan Cloudflare Pages
+
+Jalankan `npm run build:demo` untuk memeriksa hasil di folder `dist`. Build ini membuat sepuluh halaman publik serta admin demo dari `demo-content.json`, lalu hanya menyalin aset yang diperlukan browser. Jangan gunakan folder akar proyek sebagai output Cloudflare Pages karena berisi kode server, CMS lokal, dan aplikasi mobile.
+
+Setelah membuat repo GitHub dan push branch `main`, pilih **Cloudflare Pages → Import an existing Git repository**. Isi **Framework preset** `None`, **Build command** `npm run build:demo`, **Build output directory** `dist`, dan biarkan **Root directory** kosong. Push berikutnya ke `main` akan memicu deploy baru. Jika sebelumnya Cloudflare diberi akses hanya ke repo tertentu, tambahkan repo sekolah melalui pengaturan GitHub App **Cloudflare Workers and Pages**.
+
 ## Mengubah konten
 
 Gunakan CMS untuk konten yang tersedia dalam modul. Konten statis lain dapat diubah di `site.js`, kemudian jalankan `node build.js`. Gaya situs publik ada di `styles.css`; gaya panel admin ada di `admin.css`.

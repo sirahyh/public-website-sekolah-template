@@ -1,3 +1,5 @@
+(async () => {
+await window.schoolDemoReady;
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 
@@ -35,3 +37,4 @@ if (monthCards.length) {
   document.getElementById('calendar-next').addEventListener('click', () => showMonth(selected + 1));
   showMonth(selected);
 }
+})().catch(error => console.error('Interaksi halaman gagal dimuat:', error));

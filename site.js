@@ -76,7 +76,7 @@ function studentData() {
   <section class="section features"><div class="container">${sectionHead('Aktivitas siswa', 'Tumbuh di dalam dan luar kelas.')}<div class="three-col"><article class="info-card"><h3>78% aktif berkegiatan</h3><p>936 dari 1.200 siswa mengikuti setidaknya satu kegiatan ekstrakurikuler pilihan.</p></article><article class="info-card"><h3>48 anggota OSIS</h3><p>Perwakilan siswa menyusun program kepemimpinan, kreativitas, dan aksi sosial.</p></article><article class="info-card"><h3>3 jenjang, satu komunitas</h3><p>Siswa SD, SMP, dan SMA bertemu dalam festival, proyek sosial, serta kegiatan lintas usia.</p></article></div><p class="data-note">Semua angka pada halaman ini adalah data dummy, bukan data siswa nyata.</p></div></section>`;
 }
 
-const cmsData = require('./cms-content.json');
+const cmsData = require(process.env.SCHOOL_DEMO_BUILD === '1' ? './demo-content.json' : './cms-content.json');
 const calendarEvents = cmsData.calendar.events.filter(event => event[4] !== 'archived');
 const monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const [startYear,startMonth] = cmsData.calendar.startMonth.split('-').map(Number);
